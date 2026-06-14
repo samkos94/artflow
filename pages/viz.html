@@ -1,0 +1,186 @@
+<div class="page" id="page-viz">
+  <div class="section">
+    <div class="section-tag">Outil exclusif</div>
+    <h2 class="section-title" data-i18n="viz_title">Visualisez l'œuvre chez vous</h2>
+    <p class="section-sub"    data-i18n="viz_sub">Choisissez une œuvre, un format et un cadre. Voyez le résultat dans votre intérieur avant de commander.</p>
+
+    <!-- Onglets Classique / IA -->
+    <div class="viz-tabs">
+      <button class="viz-tab active" id="vizTabClassic" onclick="switchVizTab('classic')">Visualiseur classique</button>
+      <button class="viz-tab" id="vizTabAI" onclick="switchVizTab('ai')">
+        <span class="ai-badge">IA</span> Ma pièce
+      </button>
+    </div>
+
+    <!-- =============================================
+         SECTION IA — Visualisation dans ma pièce
+    ============================================= -->
+    <div id="aiVizSection" style="display:none">
+
+      <!-- Zone d'upload -->
+      <div id="aiUploadZone" class="ai-upload-zone" onclick="document.getElementById('roomFileInput').click()">
+        <input type="file" id="roomFileInput" accept="image/jpeg,image/png,image/webp" style="display:none" onchange="handleRoomUpload(event)">
+        <div class="ai-upload-icon">📸</div>
+        <div class="ai-upload-text">
+          <strong>Importez une photo de votre pièce</strong><br>
+          Salon, chambre, bureau, cuisine… L'IA analyse votre déco et recommande le tableau parfait.
+        </div>
+        <div class="ai-upload-hint">JPG, PNG · Max 10 Mo</div>
+      </div>
+
+      <!-- État de chargement (masqué par défaut) -->
+      <div id="aiLoadingState" class="ai-loading" style="display:none">
+        <div class="ai-spinner"></div>
+        <p class="ai-loading-text">Aria analyse votre pièce…<br><small>L'IA examine les couleurs, le style et l'ambiance de votre intérieur</small></p>
+      </div>
+
+      <!-- Résultat (masqué jusqu'à la réponse de l'IA) -->
+      <div id="aiResultSection" style="display:none">
+        <div class="ai-result-grid">
+
+          <!-- Canvas avec la composition -->
+          <div class="ai-canvas-col">
+            <div class="ai-canvas-wrap">
+              <canvas id="aiCanvas"></canvas>
+              <div class="ai-canvas-hint">Glissez le tableau pour le repositionner</div>
+            </div>
+
+            <!-- Contrôles de taille et cadre -->
+            <div class="ai-controls">
+              <div class="ctrl-grp">
+                <p class="ctrl-lbl">Taille du tableau</p>
+                <input type="range" id="aiSizeSlider" min="10" max="45" value="28" oninput="updateAIComposition()" class="ai-slider">
+                <div class="ai-slider-labels"><span>Petit</span><span>Grand</span></div>
+              </div>
+              <div class="ctrl-grp">
+                <p class="ctrl-lbl">Cadre</p>
+                <div class="frame-swatches">
+                  <div class="fswatch sel" style="background:#2a2a2a"                      onclick="setAIFrame(this,'#2a2a2a')"  title="Noir"></div>
+                  <div class="fswatch"     style="background:#f8f5f0;border:1px solid #ccc" onclick="setAIFrame(this,'#f8f5f0')"  title="Blanc"></div>
+                  <div class="fswatch"     style="background:#8b6914"                      onclick="setAIFrame(this,'#8b6914')"  title="Chêne"></div>
+                  <div class="fswatch"     style="background:#c0c0c0"                      onclick="setAIFrame(this,'#c0c0c0')"  title="Argent"></div>
+                  <div class="fswatch"     style="background:#c9a84c"                      onclick="setAIFrame(this,'#c9a84c')"  title="Or"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panneau recommandation IA -->
+          <div class="ai-reco-panel">
+            <div class="ai-reco-header">
+              <div class="ai-reco-tag">Recommandation Aria · IA</div>
+              <h3 class="ai-reco-title" id="aiRecoTitle">—</h3>
+              <div class="ai-reco-artist">Malek Fassatoui · Tunisie</div>
+            </div>
+
+            <div class="ai-reco-room-info" id="aiRecoRoomInfo" style="display:none">
+              <div class="ai-room-tag" id="aiRoomStyle"></div>
+              <div class="ai-room-colors" id="aiRoomColors"></div>
+            </div>
+
+            <div class="ai-reco-body" id="aiRecoText">—</div>
+
+            <div class="ai-placement-box" id="aiPlacementBox" style="display:none">
+              <div class="ai-placement-icon">📐</div>
+              <div id="aiPlacementText"></div>
+            </div>
+
+            <div class="ai-reco-price" id="aiRecoPrice"></div>
+
+            <div class="ai-reco-actions">
+              <button class="btn btn-black btn-full" id="aiAddCartBtn" onclick="addAIToCart()">Ajouter au panier</button>
+              <button class="btn btn-outline btn-full" style="margin-top:.5rem" onclick="document.getElementById('roomFileInput').click()">
+                Analyser une autre pièce
+              </button>
+            </div>
+
+            <div class="ai-other-reco" id="aiOtherReco" style="display:none">
+              <p class="ctrl-lbl" style="margin-bottom:.6rem">Autres suggestions</p>
+              <div id="aiOtherRecoList" class="ai-other-list"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- =============================================
+         SECTION CLASSIQUE (existante)
+    ============================================= -->
+    <div id="classicVizSection">
+    <div class="viz-wrap">
+
+      <!-- Scène "pièce" avec l'œuvre affichée -->
+      <div>
+        <div class="room-scene">
+          <div class="room-floor"></div>
+          <div class="room-wall-line"></div>
+          <div class="room-art" id="roomArt" style="border:10px solid #2a2a2a">
+            <!-- Initialisé par JS avec la vraie image -->
+          </div>
+        </div>
+        <p style="font-size:.75rem;color:var(--mid);text-align:center;margin-top:.8rem">
+          Simulation d'environnement intérieur · Non contractuel
+        </p>
+      </div>
+
+      <!-- Panneau de contrôles -->
+      <div class="viz-ctrl">
+        <h3>Personnaliser</h3>
+
+        <!-- Sélection de l'œuvre (injectée par JS) -->
+        <div class="ctrl-grp">
+          <p class="ctrl-lbl">Œuvre</p>
+          <div class="ctrl-btns" id="vizArtPicker"></div>
+        </div>
+
+        <!-- Sélection du format -->
+        <div class="ctrl-grp">
+          <p class="ctrl-lbl">Format</p>
+          <div class="ctrl-btns">
+            <button class="ctrl-btn sel" onclick="setVizSize(this, 160, 200, '40×50', 89)">40×50 cm</button>
+            <button class="ctrl-btn"     onclick="setVizSize(this, 200, 250, '50×70', 119)">50×70 cm</button>
+            <button class="ctrl-btn"     onclick="setVizSize(this, 240, 300, '60×80', 149)">60×80 cm</button>
+            <button class="ctrl-btn"     onclick="setVizSize(this, 280, 350, '80×100', 199)">80×100 cm</button>
+          </div>
+        </div>
+
+        <!-- Sélection du cadre (swatches couleur) -->
+        <div class="ctrl-grp">
+          <p class="ctrl-lbl">Cadre</p>
+          <div class="frame-swatches">
+            <div class="fswatch sel" style="background:#2a2a2a"                  onclick="setVizFrame(this,'#2a2a2a','Noir')"   title="Noir"></div>
+            <div class="fswatch"     style="background:#f8f5f0;border:1px solid #ccc" onclick="setVizFrame(this,'#f8f5f0','Blanc')"  title="Blanc"></div>
+            <div class="fswatch"     style="background:#8b6914"                  onclick="setVizFrame(this,'#8b6914','Chêne')"  title="Chêne"></div>
+            <div class="fswatch"     style="background:#c0c0c0"                  onclick="setVizFrame(this,'#c0c0c0','Argent')" title="Argent"></div>
+            <div class="fswatch"     style="background:#c9a84c"                  onclick="setVizFrame(this,'#c9a84c','Or')"     title="Or"></div>
+          </div>
+        </div>
+
+        <!-- Récapitulatif du prix -->
+        <div style="background:var(--cream);padding:1rem;margin-top:1rem">
+          <div style="display:flex;justify-content:space-between;font-size:.83rem;margin-bottom:.4rem">
+            <span style="color:var(--mid)">Format sélectionné</span>
+            <span id="vizSizeLabel">40×50 cm</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:.83rem;margin-bottom:.4rem">
+            <span style="color:var(--mid)">Cadre</span>
+            <span id="vizFrameLabel">Noir</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-family:var(--serif);font-size:1.3rem;margin-top:.6rem;border-top:1px solid rgba(0,0,0,.08);padding-top:.6rem">
+            <span>Total</span>
+            <span id="vizTotalPrice">89€</span>
+          </div>
+        </div>
+
+        <p style="font-size:.75rem;color:var(--mid);line-height:1.7;margin-top:.8rem">
+          Papier Fine Art 320g · Encres pigmentaires archivales · Livraison mondiale sous 5–12 jours
+        </p>
+        <button class="btn btn-black btn-full" style="margin-top:1.2rem" onclick="addVizToCart()">Ajouter au panier</button>
+        <button class="btn btn-outline btn-full" style="margin-top:.5rem" onclick="openCheckout()">Commander maintenant</button>
+      </div>
+
+    </div>
+    </div><!-- fin classicVizSection -->
+  </div>
+</div><!-- fin page-viz -->

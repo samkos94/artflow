@@ -1,0 +1,21 @@
+<div class="page" id="page-gallery">
+  <div class="section">
+    <div class="section-header">
+      <div>
+        <div class="section-tag" data-i18n="gallery_tag">Galerie complète</div>
+        <h2 class="section-title" data-i18n="gallery_title">Toutes les œuvres</h2>
+        <p class="section-sub" data-i18n="gallery_sub">15 œuvres originales de Malek Fassatoui, disponibles en impression Fine Art.</p>
+      </div>
+      <!-- Barre de filtres par style -->
+      <div class="filter-bar" id="galleryFilters">
+        <button class="filter-btn active" onclick="setFilter(this, 'all')"           data-i18n="filter_all">Tout</button>
+        <button class="filter-btn"        onclick="setFilter(this, 'geometric')"     data-i18n="filter_geo">Géométrique</button>
+        <button class="filter-btn"        onclick="setFilter(this, 'fluid')"         data-i18n="filter_fluid">Fluide</button>
+        <button class="filter-btn"        onclick="setFilter(this, 'minimalist')"    data-i18n="filter_mini">Minimaliste</button>
+        <button class="filter-btn"        onclick="setFilter(this, 'expressionist')" data-i18n="filter_expr">Expressionniste</button>
+      </div>
+    </div>
+    <!-- Grille injectée par JS -->
+    <div class="gallery-grid" id="fullGallery"></div>
+  </div>
+</div><!-- fin page-gallery -->

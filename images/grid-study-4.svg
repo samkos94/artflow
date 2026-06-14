@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <defs>
+    <linearGradient id="gs_bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07090f"/>
+      <stop offset="100%" stop-color="#0e1428"/>
+    </linearGradient>
+    <linearGradient id="gs_gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#c9a84c" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#e8d070" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#c9a84c" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gs_blue" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1a3a7a" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#2a5ec0" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#1a3a7a" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#gs_bg)"/>
+  <!-- Grille fine -->
+  <g stroke="#1e2a4a" stroke-width="0.5" opacity="0.8">
+    <line x1="0" y1="50"  x2="400" y2="50"/>
+    <line x1="0" y1="100" x2="400" y2="100"/>
+    <line x1="0" y1="150" x2="400" y2="150"/>
+    <line x1="0" y1="200" x2="400" y2="200"/>
+    <line x1="0" y1="250" x2="400" y2="250"/>
+    <line x1="0" y1="300" x2="400" y2="300"/>
+    <line x1="0" y1="350" x2="400" y2="350"/>
+    <line x1="0" y1="400" x2="400" y2="400"/>
+    <line x1="0" y1="450" x2="400" y2="450"/>
+    <line x1="50"  y1="0" x2="50"  y2="500"/>
+    <line x1="100" y1="0" x2="100" y2="500"/>
+    <line x1="150" y1="0" x2="150" y2="500"/>
+    <line x1="200" y1="0" x2="200" y2="500"/>
+    <line x1="250" y1="0" x2="250" y2="500"/>
+    <line x1="300" y1="0" x2="300" y2="500"/>
+    <line x1="350" y1="0" x2="350" y2="500"/>
+  </g>
+  <!-- Rectangles géométriques remplis -->
+  <rect x="50"  y="50"  width="100" height="100" fill="#0d2458" opacity="0.9"/>
+  <rect x="200" y="50"  width="150" height="50"  fill="#122870" opacity="0.85"/>
+  <rect x="100" y="200" width="50"  height="150" fill="#0d2458" opacity="0.7"/>
+  <rect x="250" y="150" width="100" height="100" fill="#1a3a90" opacity="0.75"/>
+  <rect x="50"  y="350" width="200" height="100" fill="#0a1e50" opacity="0.9"/>
+  <rect x="300" y="300" width="100" height="150" fill="#122870" opacity="0.8"/>
+  <rect x="150" y="100" width="100" height="50"  fill="#2040a0" opacity="0.6"/>
+  <!-- Lignes dorées marquantes -->
+  <rect x="0" y="148" width="400" height="4" fill="url(#gs_gold)" opacity="0.9"/>
+  <rect x="0" y="298" width="400" height="3" fill="url(#gs_gold)" opacity="0.7"/>
+  <rect x="148" y="0" width="4" height="500" fill="url(#gs_blue)" opacity="0.8"/>
+  <rect x="298" y="0" width="3" height="500" fill="url(#gs_blue)" opacity="0.6"/>
+  <!-- Points d'intersection lumineux -->
+  <circle cx="150" cy="150" r="5" fill="#c9a84c" opacity="1"/>
+  <circle cx="300" cy="150" r="4" fill="#c9a84c" opacity="0.8"/>
+  <circle cx="150" cy="300" r="4" fill="#2a80ff" opacity="0.9"/>
+  <circle cx="300" cy="300" r="6" fill="#c9a84c" opacity="1"/>
+  <!-- Textures diagonales subtiles -->
+  <line x1="50"  y1="50"  x2="350" y2="450" stroke="#1a3060" stroke-width="0.5" opacity="0.4"/>
+  <line x1="350" y1="50"  x2="50"  y2="450" stroke="#1a3060" stroke-width="0.5" opacity="0.4"/>
+</svg>

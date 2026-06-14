@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ArtFlow — Messages de contact</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f5f5f0;
+      color: #1a1a1a;
+      min-height: 100vh;
+    }
+
+    /* ── Header ── */
+    header {
+      background: #1a1a1a;
+      color: #fff;
+      padding: 1.2rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    header .logo { font-size: 1.1rem; font-weight: 600; letter-spacing: .05em; }
+    header .logo span { color: #c9a84c; }
+    header .badge {
+      background: #c9a84c;
+      color: #1a1a1a;
+      font-size: .75rem;
+      font-weight: 700;
+      padding: .25rem .6rem;
+      border-radius: 20px;
+    }
+
+    /* ── Wrapper ── */
+    .wrapper { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+
+    /* ── Stat bar ── */
+    .stats {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    .stat-card {
+      background: #fff;
+      border-radius: 6px;
+      padding: 1.2rem 1.8rem;
+      flex: 1;
+      min-width: 140px;
+      border-left: 3px solid #c9a84c;
+    }
+    .stat-card .num { font-size: 2rem; font-weight: 700; color: #1a1a1a; }
+    .stat-card .lbl { font-size: .78rem; color: #888; margin-top: .2rem; }
+
+    /* ── Filtres ── */
+    .filters {
+      display: flex;
+      gap: .6rem;
+      margin-bottom: 1.5rem;
+    }
+    .filter-btn {
+      padding: .45rem 1rem;
+      border: 1px solid #ddd;
+      border-radius: 20px;
+      background: #fff;
+      cursor: pointer;
+      font-size: .82rem;
+      transition: all .15s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: #1a1a1a;
+      color: #fff;
+      border-color: #1a1a1a;
+    }
+
+    /* ── Messages ── */
+    #messageList { display: flex; flex-direction: column; gap: 1rem; }
+
+    .msg-card {
+      background: #fff;
+      border-radius: 8px;
+      padding: 1.5rem;
+      border-left: 4px solid #c9a84c;
+      transition: box-shadow .15s;
+      position: relative;
+    }
+    .msg-card.unread { border-left-color: #e74c3c; }
+    .msg-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,.08); }
+
+    .msg-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    .msg-identity { display: flex; align-items: center; gap: .9rem; }
+    .msg-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #1a1a1a;
+      color: #c9a84c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: .9rem;
+      flex-shrink: 0;
+    }
+    .msg-name { font-weight: 600; font-size: 1rem; }
+    .msg-coords { display: flex; flex-direction: column; gap: .2rem; margin-top: .2rem; }
+    .msg-coords a { font-size: .82rem; color: #555; text-decoration: none; }
+    .msg-coords a:hover { color: #c9a84c; text-decoration: underline; }
+
+    .msg-meta { text-align: right; }
+    .msg-date { font-size: .78rem; color: #999; }
+    .msg-subject {
+      display: inline-block;
+      margin-top: .4rem;
+      background: #f0ece3;
+      color: #7a6a40;
+      font-size: .72rem;
+      font-weight: 600;
+      padding: .2rem .7rem;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+
+    .msg-body {
+      background: #fafaf8;
+      border-radius: 4px;
+      padding: 1rem 1.2rem;
+      font-size: .92rem;
+      line-height: 1.65;
+      color: #333;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .msg-actions {
+      display: flex;
+      gap: .6rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn-action {
+      padding: .4rem .9rem;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      font-size: .8rem;
+      font-weight: 500;
+      transition: opacity .15s;
+    }
+    .btn-action:hover { opacity: .8; }
+    .btn-mark  { background: #1a1a1a; color: #fff; }
+    .btn-reply { background: #c9a84c; color: #1a1a1a; }
+
+    .unread-dot {
+      position: absolute;
+      top: 1.2rem;
+      right: 1.2rem;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #e74c3c;
+    }
+
+    /* ── Empty state ── */
+    .empty {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: #aaa;
+      background: #fff;
+      border-radius: 8px;
+    }
+    .empty .icon { font-size: 3rem; margin-bottom: 1rem; }
+    .empty p { font-size: .95rem; }
+
+    /* ── Refresh btn ── */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+    .toolbar h2 { font-size: 1rem; font-weight: 600; }
+    .btn-refresh {
+      background: none;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      padding: .4rem .9rem;
+      cursor: pointer;
+      font-size: .82rem;
+      transition: background .15s;
+    }
+    .btn-refresh:hover { background: #f0ece3; }
+
+    @media (max-width: 600px) {
+      .msg-header { flex-direction: column; }
+      .msg-meta { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">ART<span>FLOW</span> — Admin</div>
+  <span class="badge" id="unreadBadge">…</span>
+</header>
+
+<div class="wrapper">
+
+  <div class="stats">
+    <div class="stat-card">
+      <div class="num" id="statTotal">—</div>
+      <div class="lbl">Messages reçus</div>
+    </div>
+    <div class="stat-card">
+      <div class="num" id="statUnread">—</div>
+      <div class="lbl">Non lus</div>
+    </div>
+    <div class="stat-card">
+      <div class="num" id="statToday">—</div>
+      <div class="lbl">Aujourd'hui</div>
+    </div>
+  </div>
+
+  <div class="filters">
+    <button class="filter-btn active" onclick="applyFilter('all', this)">Tous</button>
+    <button class="filter-btn" onclick="applyFilter('unread', this)">Non lus</button>
+    <button class="filter-btn" onclick="applyFilter('read', this)">Lus</button>
+  </div>
+
+  <div class="toolbar">
+    <h2>Messages de contact</h2>
+    <button class="btn-refresh" onclick="loadMessages()">↻ Actualiser</button>
+  </div>
+
+  <div id="messageList"></div>
+
+</div>
+
+<script>
+  let allMessages = [];
+  let activeFilter = 'all';
+
+  async function loadMessages() {
+    try {
+      const res = await fetch('/api/admin/messages');
+      const data = await res.json();
+      allMessages = data.messages || [];
+      updateStats();
+      renderMessages();
+    } catch (e) {
+      document.getElementById('messageList').innerHTML =
+        '<div class="empty"><div class="icon">⚠️</div><p>Impossible de charger les messages. Vérifiez que le serveur est démarré.</p></div>';
+    }
+  }
+
+  function updateStats() {
+    const today = new Date().toLocaleDateString('fr-FR');
+    const unread = allMessages.filter(m => !m.read).length;
+    const todayCount = allMessages.filter(m => m.sentAt && m.sentAt.startsWith(today.split('/').reverse().join('-').slice(0,2))).length;
+
+    document.getElementById('statTotal').textContent  = allMessages.length;
+    document.getElementById('statUnread').textContent = unread;
+    document.getElementById('statToday').textContent  = allMessages.filter(m => {
+      if (!m.sentAt) return false;
+      const d = new Date();
+      const todayStr = `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
+      return m.sentAt.startsWith(todayStr);
+    }).length;
+    document.getElementById('unreadBadge').textContent = unread > 0 ? `${unread} non lu${unread > 1 ? 's' : ''}` : 'À jour';
+  }
+
+  function applyFilter(f, btn) {
+    activeFilter = f;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderMessages();
+  }
+
+  function renderMessages() {
+    const list = document.getElementById('messageList');
+    let msgs = allMessages;
+    if (activeFilter === 'unread') msgs = msgs.filter(m => !m.read);
+    if (activeFilter === 'read')   msgs = msgs.filter(m =>  m.read);
+
+    if (msgs.length === 0) {
+      list.innerHTML = '<div class="empty"><div class="icon">📭</div><p>Aucun message dans cette catégorie.</p></div>';
+      return;
+    }
+
+    list.innerHTML = msgs.map(m => {
+      const initials = (m.firstName[0] + m.lastName[0]).toUpperCase();
+      const isUnread = !m.read;
+      return `
+        <div class="msg-card ${isUnread ? 'unread' : ''}" id="card-${m.id}">
+          ${isUnread ? '<div class="unread-dot"></div>' : ''}
+          <div class="msg-header">
+            <div class="msg-identity">
+              <div class="msg-avatar">${initials}</div>
+              <div>
+                <div class="msg-name">${esc(m.firstName)} ${esc(m.lastName)}</div>
+                <div class="msg-coords">
+                  <a href="mailto:${esc(m.email)}">${esc(m.email)}</a>
+                  ${m.phone ? `<a href="tel:${esc(m.phone)}">${esc(m.phone)}</a>` : ''}
+                </div>
+              </div>
+            </div>
+            <div class="msg-meta">
+              <div class="msg-date">${esc(m.sentAt || '')}</div>
+              ${m.subject ? `<span class="msg-subject">${esc(m.subject)}</span>` : ''}
+            </div>
+          </div>
+          <div class="msg-body">${esc(m.message)}</div>
+          <div class="msg-actions">
+            ${isUnread ? `<button class="btn-action btn-mark" onclick="markRead(${m.id})">✓ Marquer comme lu</button>` : '<span style="font-size:.78rem;color:#aaa">✓ Lu</span>'}
+            <a href="mailto:${esc(m.email)}?subject=Re: ${esc(m.subject || 'votre message ArtFlow')}" class="btn-action btn-reply" style="text-decoration:none">✉ Répondre</a>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  async function markRead(id) {
+    await fetch(`/api/admin/messages/${id}/read`, { method: 'POST' });
+    const msg = allMessages.find(m => m.id === id);
+    if (msg) msg.read = 1;
+    updateStats();
+    renderMessages();
+  }
+
+  function esc(str) {
+    if (!str) return '';
+    return String(str)
+      .replace(/&/g,'&amp;')
+      .replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;');
+  }
+
+  loadMessages();
+</script>
+
+</body>
+</html>

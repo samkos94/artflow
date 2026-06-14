@@ -1,0 +1,182 @@
+<div class="page active" id="page-home">
+
+  <!-- Hero principal — redesign showcase -->
+  <div class="hero hero-showcase">
+
+    <!-- Colonne texte -->
+    <div class="hero-left">
+      <p class="hero-tag reveal" data-i18n="hero_tag">Marketplace d'art abstrait · Print on Demand International</p>
+      <h1 class="hero-title reveal" data-i18n="hero_title">L'art<br><em>abstrait</em><br>chez vous,<br>partout.</h1>
+      <p class="hero-sub reveal" data-i18n="hero_sub">
+        Découvrez des œuvres d'artistes du monde entier, personnalisez votre commande
+        et recevez-la en impression Fine Art directement chez vous.
+      </p>
+      <div class="hero-ctas reveal">
+        <button class="btn btn-black"   onclick="goPage('gallery')" data-i18n="hero_cta1">Explorer la galerie</button>
+        <button class="btn btn-outline" onclick="goPage('viz')"     data-i18n="hero_cta2">Visualiser chez moi</button>
+      </div>
+
+      <!-- Stats inline sous les CTAs -->
+      <div class="hero-stats-row reveal">
+        <div class="hsr-item"><span class="hsr-num">15</span><span class="hsr-lbl">Œuvres</span></div>
+        <div class="hsr-sep"></div>
+        <div class="hsr-item"><span class="hsr-num">487</span><span class="hsr-lbl">Ventes</span></div>
+        <div class="hsr-sep"></div>
+        <div class="hsr-item"><span class="hsr-num">42</span><span class="hsr-lbl">Pays</span></div>
+      </div>
+    </div>
+
+    <!-- Colonne artwork — pièce maîtresse -->
+    <div class="hero-right">
+      <div class="hero-artwork-stage" id="heroArtworkStage" onclick="openHeroModal()">
+
+        <!-- Cadre doré qui apparaît au survol -->
+        <div class="hero-gold-frame">
+          <div class="gf-top"></div>
+          <div class="gf-bottom"></div>
+          <div class="gf-left"></div>
+          <div class="gf-right"></div>
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+        </div>
+
+        <!-- L'image principale -->
+        <img
+          src="images/vib-em-1.jpeg"
+          alt="Vibration of Emotions #1 — Malek Fassatoui"
+          class="hero-main-img"
+          id="heroMainImg"
+        >
+
+        <!-- Overlay au survol -->
+        <div class="hero-art-overlay">
+          <div class="hero-art-overlay-inner">
+            <div class="hao-collection" data-i18n="hero_hover_collection">Collection principale</div>
+            <div class="hao-title" id="heroOverlayTitle">Vibration of Emotions #1</div>
+            <div class="hao-artist" id="heroOverlayArtist">Malek Fassatoui · Tunisie</div>
+            <div class="hao-price" id="heroOverlayPrice">À partir de 89€</div>
+            <button class="hao-cta" data-i18n="hero_hover_discover">Découvrir →</button>
+          </div>
+        </div>
+
+        <!-- Particules lumineuses -->
+        <div class="hero-particles" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+        </div>
+
+        <!-- Badge flottant -->
+        <div class="hero-floating-badge">
+          <span class="hfb-dot"></span>
+          <span data-i18n="hero_delivery">Livraison dans 42+ pays</span>
+        </div>
+
+        <!-- Numéro d'édition -->
+        <div class="hero-edition-tag">Fine Art · 320g · Édition ouverte</div>
+
+      </div>
+
+      <!-- Vignettes des autres œuvres -->
+      <div class="hero-thumbs">
+        <div class="hero-thumb active" onclick="switchHeroArt(this,'images/vib-em-1.jpeg',1)">
+          <img src="images/vib-em-1.jpeg" alt="VE1">
+        </div>
+        <div class="hero-thumb" onclick="switchHeroArt(this,'images/vib-em-5.jpeg',5)">
+          <img src="images/vib-em-5.jpeg" alt="VE5">
+        </div>
+        <div class="hero-thumb" onclick="switchHeroArt(this,'images/vib-em-10.jpeg',10)">
+          <img src="images/vib-em-10.jpeg" alt="VE10">
+        </div>
+        <div class="hero-thumb" onclick="switchHeroArt(this,'images/glimmer-of-hope-1.jpeg',15)">
+          <img src="images/glimmer-of-hope-1.jpeg" alt="Glimmer">
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Comment ça marche -->
+  <div class="section section-cream">
+    <div class="section-tag">Processus</div>
+    <h2 class="section-title" data-i18n="how_title">De la sélection à votre mur</h2>
+    <div class="how-grid">
+      <div class="how-step">
+        <div class="step-num">01</div>
+        <div class="step-icon">🔍</div>
+        <div class="step-title" data-i18n="how_s1_title">Explorez &amp; Filtrez</div>
+        <p class="step-text" data-i18n="how_s1_text">Naviguez dans notre galerie de 15+ œuvres, filtrez par style, artiste ou palette de couleurs.</p>
+      </div>
+      <div class="how-step">
+        <div class="step-num">02</div>
+        <div class="step-icon">🎨</div>
+        <div class="step-title" data-i18n="how_s2_title">Personnalisez</div>
+        <p class="step-text" data-i18n="how_s2_text">Choisissez votre format (4 tailles), votre type de cadre et visualisez le rendu en situation réelle.</p>
+      </div>
+      <div class="how-step">
+        <div class="step-num">03</div>
+        <div class="step-icon">💳</div>
+        <div class="step-title" data-i18n="how_s3_title">Payez en sécurité</div>
+        <p class="step-text" data-i18n="how_s3_text">Paiement sécurisé SSL · Stripe · Visa / Mastercard / PayPal · Facture automatique.</p>
+      </div>
+      <div class="how-step">
+        <div class="step-num">04</div>
+        <div class="step-icon">📦</div>
+        <div class="step-title" data-i18n="how_s4_title">Recevez chez vous</div>
+        <p class="step-text" data-i18n="how_s4_text">Impression Fine Art 320g, livraison sous emballage sécurisé en 5–12 jours partout dans le monde.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Galerie vedette (4 œuvres, injectées par JS) -->
+  <div class="section">
+    <div class="section-header">
+      <div>
+        <div class="section-tag" data-i18n="featured_tag">Sélection éditoriale</div>
+        <h2 class="section-title" data-i18n="featured_title">Œuvres à la une</h2>
+      </div>
+      <button class="btn btn-outline btn-sm" onclick="goPage('gallery')" data-i18n="featured_btn">Voir tout →</button>
+    </div>
+    <div class="gallery-grid" id="homeGallery"></div>
+  </div>
+
+  <!-- Témoignages clients -->
+  <div class="section section-dark">
+    <div class="section-tag">Avis clients</div>
+    <h2 class="section-title" style="color:var(--white)">Ils nous font confiance</h2>
+    <div class="testimonials">
+      <div class="testi">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"La qualité d'impression est absolument remarquable. Le rendu de <em>Vibration of Emotions #3</em> dans mon salon dépasse toutes mes attentes — les couleurs sont fidèles à l'original, le papier d'art est somptueux."</p>
+        <div class="testi-author"><strong>Sophie M.</strong> · Paris, France · Cliente depuis 2024</div>
+      </div>
+      <div class="testi">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"En tant qu'artiste, ARTFLOW m'a permis de toucher des collectionneurs en Allemagne, au Canada et au Japon sans me soucier de la logistique. Les outils de suivi sont excellents."</p>
+        <div class="testi-author"><strong>Lena M.</strong> · Paris · Artiste ARTFLOW</div>
+      </div>
+      <div class="testi">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"L'outil de visualisation a tout changé pour moi. J'ai pu voir exactement le rendu de <em>Nebula</em> dans mon bureau avant de commander. Livraison en 4 jours, emballage tube renforcé parfait."</p>
+        <div class="testi-author"><strong>Marc T.</strong> · Bruxelles, Belgique · 3 commandes</div>
+      </div>
+      <div class="testi">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"J'ai offert <em>Ocean Memory</em> à ma femme pour notre anniversaire. Elle a pleuré de joie. Le cadre chêne naturel est d'une élégance folle, et le service client a été irréprochable."</p>
+        <div class="testi-author"><strong>Karim B.</strong> · Lyon, France · Cadeau offert</div>
+      </div>
+      <div class="testi">
+        <div class="testi-stars">★★★★☆</div>
+        <p class="testi-quote">"Un site d'une grande qualité visuelle, avec une sélection d'œuvres qu'on ne trouve nulle part ailleurs. <em>Void</em> d'Ivan Petrov trône dans mon cabinet — mes patients me demandent tous d'où ça vient."</p>
+        <div class="testi-author"><strong>Dr. Isabelle F.</strong> · Nantes · Collectionneuse</div>
+      </div>
+      <div class="testi">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"ARTFLOW, c'est exactement ce qui manquait dans le marché de l'art accessible. Des œuvres originales, des artistes du monde entier, des formats adaptés à tous les intérieurs. Je recommande sans réserve."</p>
+        <div class="testi-author"><strong>Thomas G.</strong> · Genève, Suisse · 5 commandes</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- fin page-home -->

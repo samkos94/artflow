@@ -1,0 +1,46 @@
+<div class="page" id="page-dashboard">
+  <div class="dash-layout">
+
+    <!-- Sidebar -->
+    <div class="dash-sidebar">
+      <div class="dash-logo">ART<span>FLOW</span></div>
+
+      <!-- Navigation commune (client ET artiste) -->
+      <div class="dash-nav-item active" onclick="showDashSection('overview', this)">
+        <span class="dash-icon">📊</span>Vue d'ensemble
+      </div>
+      <div class="dash-nav-item" onclick="showDashSection('orders', this)">
+        <span class="dash-icon">📦</span>Mes commandes
+      </div>
+      <div class="dash-nav-item" onclick="showDashSection('wishlist', this)">
+        <span class="dash-icon">♥</span>Mes favoris
+      </div>
+
+      <!-- Navigation spécifique aux artistes (masquée par défaut) -->
+      <div id="artistDashNav" style="display:none">
+        <hr style="border:none;border-top:1px solid rgba(255,255,255,.1);margin:1rem 0">
+        <div style="font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.3);padding:.3rem .8rem;margin-bottom:.5rem">
+          Espace artiste
+        </div>
+        <div class="dash-nav-item" onclick="showDashSection('artworks', this)">
+          <span class="dash-icon">🎨</span>Mes œuvres
+        </div>
+        <div class="dash-nav-item" onclick="showDashSection('earnings', this)">
+          <span class="dash-icon">💶</span>Revenus
+        </div>
+        <div class="dash-nav-item" onclick="showDashSection('upload', this)">
+          <span class="dash-icon">⬆️</span>Uploader une œuvre
+        </div>
+      </div>
+
+      <hr style="border:none;border-top:1px solid rgba(255,255,255,.1);margin:1rem 0">
+      <div class="dash-nav-item" onclick="showDashSection('profile', this)">
+        <span class="dash-icon">👤</span>Mon profil
+      </div>
+    </div>
+
+    <!-- Contenu principal (injecté par JS) -->
+    <div class="dash-main" id="dashMain"></div>
+
+  </div>
+</div><!-- fin page-dashboard -->

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <defs>
+    <linearGradient id="oc_bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#020a18"/>
+      <stop offset="100%" stop-color="#041428"/>
+    </linearGradient>
+    <radialGradient id="oc_deep" cx="50%" cy="60%" r="65%">
+      <stop offset="0%" stop-color="#0a3060" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#020818" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="oc_teal" cx="30%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#00bcd4" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#006080" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="oc_foam" cx="65%" cy="35%" r="45%">
+      <stop offset="0%" stop-color="#80e8ff" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#00a0c0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="oc_dark" cx="80%" cy="75%" r="40%">
+      <stop offset="0%" stop-color="#001440" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#000820" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="oc_blur">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="oc_wave">
+      <feTurbulence type="turbulence" baseFrequency="0.02 0.08" numOctaves="4" result="wave"/>
+      <feDisplacementMap in="SourceGraphic" in2="wave" scale="12" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="400" height="500" fill="url(#oc_bg)"/>
+  <g filter="url(#oc_blur)">
+    <ellipse cx="200" cy="300" rx="250" ry="280" fill="url(#oc_deep)"/>
+    <ellipse cx="120" cy="225" rx="200" ry="220" fill="url(#oc_teal)"/>
+    <ellipse cx="260" cy="175" rx="180" ry="200" fill="url(#oc_foam)"/>
+    <ellipse cx="320" cy="375" rx="160" ry="175" fill="url(#oc_dark)"/>
+  </g>
+  <!-- Vagues ondulantes -->
+  <g filter="url(#oc_wave)" opacity="0.5">
+    <path d="M0,180 Q80,160 160,180 Q240,200 320,180 Q380,165 400,180 L400,220 Q320,240 240,220 Q160,200 80,220 Q40,230 0,220 Z" fill="#00a0c0" opacity="0.3"/>
+    <path d="M0,280 Q100,260 200,280 Q300,300 400,280 L400,320 Q300,340 200,320 Q100,300 0,320 Z" fill="#006080" opacity="0.25"/>
+    <path d="M0,360 Q120,340 240,360 Q340,375 400,360 L400,400 Q340,415 240,400 Q120,380 0,400 Z" fill="#004060" opacity="0.4"/>
+  </g>
+  <!-- Reflets de lumière -->
+  <ellipse cx="180" cy="140" rx="60" ry="15" fill="#c0f0ff" opacity="0.12"/>
+  <ellipse cx="280" cy="200" rx="40" ry="10" fill="#80e0ff" opacity="0.15"/>
+  <!-- Bulles/particules -->
+  <circle cx="90"  cy="340" r="2.5" fill="#60d0ff" opacity="0.7"/>
+  <circle cx="160" cy="290" r="1.8" fill="#40c0ee" opacity="0.6"/>
+  <circle cx="230" cy="380" r="3"   fill="#80e0ff" opacity="0.5"/>
+  <circle cx="310" cy="260" r="2"   fill="#60d0ff" opacity="0.7"/>
+  <circle cx="350" cy="320" r="1.5" fill="#40c0ee" opacity="0.6"/>
+  <circle cx="50"  cy="200" r="2.2" fill="#a0eeff" opacity="0.45"/>
+</svg>

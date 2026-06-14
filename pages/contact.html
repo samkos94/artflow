@@ -1,0 +1,85 @@
+<div class="page" id="page-contact">
+  <div class="section">
+    <div class="section-tag">Nous contacter</div>
+    <h2 class="section-title">Parlons-nous</h2>
+    <p class="section-sub">Une question, un projet, une envie de rejoindre la plateforme ? Notre équipe vous répond sous 24h.</p>
+
+    <div class="contact-grid">
+      <!-- Coordonnées -->
+      <div>
+        <div class="contact-info-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Adresse</div>
+            <div class="contact-val">EFREI Paris — Campus République<br>30-32 Avenue de la République<br>94800 Villejuif, France</div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-val">hello@artflow.io<br>artists@artflow.io</div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-label">Téléphone</div>
+            <div class="contact-val">+33 1 42 00 00 00<br>Lun–Ven, 9h–18h</div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon">🤝</div>
+          <div>
+            <div class="contact-label">Partenariats artistes</div>
+            <div class="contact-val">Rejoignez notre communauté de 240+ artistes. Candidature gratuite, réponse sous 5 jours.</div>
+          </div>
+        </div>
+        <div style="margin-top:1.5rem;overflow:hidden;border-radius:4px">
+          <iframe
+            src="https://maps.google.com/maps?q=EFREI+Paris+Campus+R%C3%A9publique+30-32+Avenue+de+la+R%C3%A9publique+94800+Villejuif&output=embed&hl=fr"
+            width="100%"
+            height="240"
+            style="border:0;display:block"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+
+      <!-- Formulaire — soumission gérée par submitContact() en JS -->
+      <div>
+        <form id="contactForm" onsubmit="submitContact(event)" style="display:grid;gap:0">
+          <div class="form-row">
+            <div class="form-group"><label>Prénom</label><input id="ctcFirstName" type="text" placeholder="Alexandre" required></div>
+            <div class="form-group"><label>Nom</label><input id="ctcLastName" type="text" placeholder="Martin" required></div>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input id="ctcEmail" type="email" placeholder="votre@email.com" required>
+          </div>
+          <div class="form-group">
+            <label>Téléphone <span style="font-weight:400;opacity:.6">(optionnel)</span></label>
+            <input id="ctcPhone" type="tel" placeholder="+33 6 00 00 00 00">
+          </div>
+          <div class="form-group">
+            <label>Sujet</label>
+            <select id="ctcSubject" style="width:100%;padding:.75rem .9rem;border:1px solid rgba(0,0,0,.15);background:transparent;font-family:var(--sans);font-size:.88rem;outline:none">
+              <option>Question commande</option>
+              <option>Rejoindre en tant qu'artiste</option>
+              <option>Partenariat</option>
+              <option>Retour / SAV</option>
+              <option>Presse</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea id="ctcMessage" placeholder="Votre message…" required></textarea>
+          </div>
+          <button class="btn btn-black btn-full" type="submit" id="ctcSubmitBtn">Envoyer le message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div><!-- fin page-contact -->

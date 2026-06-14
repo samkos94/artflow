@@ -1,0 +1,51 @@
+<div class="page" id="page-artists">
+
+  <!-- En-tête de la page -->
+  <div class="artists-hero">
+    <div class="section-tag">Communauté mondiale</div>
+    <h2 class="section-title">Nos artistes</h2>
+    <p style="color:var(--mid);font-size:.92rem;line-height:1.85;max-width:520px;margin-top:.5rem">
+      Des créateurs soigneusement sélectionnés sur chaque continent.
+      240+ artistes actifs, 42 nationalités représentées.
+    </p>
+  </div>
+
+  <div class="section">
+    <!-- Artiste à la une -->
+    <div class="section-tag">Artiste à la une</div>
+    <h3 class="section-title" style="font-size:1.6rem">Malek Fassatoui</h3>
+
+    <div class="artist-featured-grid" style="display:grid;grid-template-columns:1fr 2fr;gap:3rem;margin-top:2rem;align-items:center">
+      <div>
+        <div class="artist-av" style="background:#3c2a1a;width:90px;height:90px;font-size:2rem;margin-bottom:1.2rem">MF</div>
+        <p style="font-size:.85rem;color:var(--mid);line-height:1.85;margin-bottom:1.2rem">
+          Artiste tunisien, Malek Fassatoui développe une peinture digitale abstraite d'une rare intensité.
+          Sa série <em>Vibration of Emotions</em> — 10 œuvres — explore la palette émotionnelle humaine
+          à travers des compositions chromatiques puissantes, entre chaos maîtrisé et harmonie fragile.
+          Ses œuvres sont imprimées en Fine Art 320g, certifiées pour leur longévité.
+        </p>
+        <div class="artist-stats" style="margin-bottom:1.2rem">
+          <div class="ast"><strong>15</strong>œuvres</div>
+          <div class="ast"><strong>487</strong>ventes</div>
+          <div class="ast"><strong>5.0/5</strong>note</div>
+        </div>
+        <button class="btn btn-black btn-sm" onclick="setFilter(null,'expressionist'); goPage('gallery')">Voir ses œuvres →</button>
+      </div>
+
+      <!-- Aperçus de 3 vraies œuvres -->
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem">
+        <div style="aspect-ratio:1;overflow:hidden;background:var(--cream)"><img src="images/vib-em-5.jpeg"  alt="Vibration of Emotions #5"  style="width:100%;height:100%;object-fit:cover"></div>
+        <div style="aspect-ratio:1;overflow:hidden;background:var(--cream)"><img src="images/glimmer-of-hope-1.jpeg" alt="Glimmer of Hope" style="width:100%;height:100%;object-fit:cover"></div>
+        <div style="aspect-ratio:1;overflow:hidden;background:var(--cream)"><img src="images/echoes-of-thought-1.jpeg" alt="Echoes of Thought" style="width:100%;height:100%;object-fit:cover"></div>
+      </div>
+    </div>
+
+    <hr style="border:none;border-top:1px solid rgba(0,0,0,.08);margin:3rem 0">
+
+    <!-- Tous les artistes (grille injectée par JS) -->
+    <div class="section-tag">Tous les artistes</div>
+    <h3 class="section-title" style="font-size:1.6rem;margin-bottom:2rem">Notre communauté</h3>
+    <div class="artists-grid" id="artistsGrid"></div>
+  </div>
+
+</div><!-- fin page-artists -->

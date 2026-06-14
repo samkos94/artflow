@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARTFLOW — Marketplace d'Art Abstrait</title>
+
+  <!-- Polices Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+
+  <!-- Feuille de style -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+<!-- ============================================================
+     ÉCRAN D'INTRO — Animation d'entrée
+============================================================ -->
+<div id="introScreen">
+  <canvas id="introCanvas"></canvas>
+  <div class="intro-center">
+    <div class="intro-logo-mask">
+      <div class="intro-logo">ART<span>FLOW</span></div>
+    </div>
+    <div class="intro-bar-wrap"><div class="intro-bar"></div></div>
+    <div class="intro-tagline">L'art abstrait, chez vous.</div>
+    <div class="intro-meta">240+ artistes &nbsp;·&nbsp; 1800+ œuvres &nbsp;·&nbsp; 42 pays</div>
+  </div>
+  <button class="intro-skip" onclick="skipIntro()">
+    Passer
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+  </button>
+</div>
+
+
+<!-- ============================================================
+     NAVIGATION FIXE
+     Visible sur toutes les pages. Contient :
+     - Logo cliquable (retour accueil)
+     - Liens de navigation
+     - Bouton panier
+     - Boutons connexion / inscription / déconnexion
+     - Avatar utilisateur connecté
+============================================================ -->
+<nav>
+  <div class="logo" onclick="goPage('home')">ART<span>FLOW</span></div>
+
+  <ul class="nav-links">
+    <li><a onclick="goPage('gallery')" id="nl-gallery" data-i18n="nav_gallery">Galerie</a></li>
+    <li><a onclick="goPage('artists')" id="nl-artists" data-i18n="nav_artists">Artistes</a></li>
+    <li><a onclick="goPage('viz')"     id="nl-viz"     data-i18n="nav_viz">Visualiser</a></li>
+    <li><a onclick="goPage('about')"   id="nl-about"   data-i18n="nav_about">À propos</a></li>
+    <li><a onclick="goPage('contact')" id="nl-contact" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+
+  <div class="nav-right">
+    <!-- Bouton hamburger — mobile uniquement -->
+    <button class="nav-hamburger" id="navHamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <!-- Bascule mode sombre / clair -->
+    <button class="dark-toggle" id="darkToggle" onclick="toggleDark()" title="Mode sombre / clair">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17">
+        <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+    </button>
+
+    <!-- Panier -->
+    <div class="cart-btn" onclick="toggleCart()">
+      🛒 <span class="cart-badge" id="cartBadge">0</span>
+    </div>
+
+    <!-- Avatar utilisateur connecté (caché par défaut) -->
+    <div id="navUser" style="display:none" class="nav-user" onclick="goPage('dashboard')">
+      <div class="nav-avatar"   id="navAvatar">?</div>
+      <span class="nav-username" id="navUserName">Mon compte</span>
+    </div>
+
+    <!-- Sélecteur de langue -->
+    <div class="lang-switcher">
+      <button class="lang-btn active" data-lang="fr" onclick="setLang('fr')">FR</button>
+      <button class="lang-btn"        data-lang="en" onclick="setLang('en')">EN</button>
+      <button class="lang-btn"        data-lang="es" onclick="setLang('es')">ES</button>
+    </div>
+
+    <!-- Boutons affichés si NON connecté -->
+    <button class="btn-nav btn-nav-outline" id="navLoginBtn"  onclick="openAuth('login')" data-i18n="nav_login">Connexion</button>
+    <button class="btn-nav"                 id="navSignupBtn" onclick="openAuth('signup')" data-i18n="nav_signup">S'inscrire</button>
+
+    <!-- Bouton affiché si connecté -->
+    <button class="btn-nav" id="navLogoutBtn" style="display:none" onclick="logout()" data-i18n="nav_logout">Déconnexion</button>
+  </div>
+</nav>
+
+
+<!-- Menu mobile (tiroir plein écran, affiché via toggleMobileMenu()) -->
+<div class="mobile-menu" id="mobileMenu">
+  <ul class="mobile-nav-links">
+    <li><a onclick="goPage('gallery')">Galerie</a></li>
+    <li><a onclick="goPage('artists')">Artistes</a></li>
+    <li><a onclick="goPage('viz')">Visualiser</a></li>
+    <li><a onclick="goPage('about')">À propos</a></li>
+    <li><a onclick="goPage('contact')">Contact</a></li>
+  </ul>
+  <div class="mobile-menu-footer">
+    <div id="mobileAuthBtns" style="display:flex;flex-direction:column;gap:.7rem">
+      <button class="btn btn-black btn-full" onclick="openAuth('login')">Se connecter</button>
+      <button class="btn btn-outline btn-full" onclick="openAuth('signup')">Créer un compte</button>
+    </div>
+    <div id="mobileUserArea" style="display:none">
+      <div style="display:flex;align-items:center;gap:.8rem;margin-bottom:1rem">
+        <div class="nav-avatar" id="mobileAvatar">?</div>
+        <span id="mobileUserName" style="font-size:.9rem;font-weight:500"></span>
+      </div>
+      <button class="btn btn-black btn-full" onclick="goPage('dashboard')" style="margin-bottom:.6rem">Mon espace →</button>
+      <button class="btn btn-outline btn-full" onclick="logout()">Déconnexion</button>
+    </div>
+    <div style="margin-top:1.5rem;padding-top:1.2rem;border-top:1px solid rgba(0,0,0,.08);display:flex;align-items:center;justify-content:space-between">
+      <div class="lang-switcher">
+        <button class="lang-btn active" data-lang="fr" onclick="setLang('fr')">FR</button>
+        <button class="lang-btn"        data-lang="en" onclick="setLang('en')">EN</button>
+        <button class="lang-btn"        data-lang="es" onclick="setLang('es')">ES</button>
+      </div>
+      <button class="dark-toggle" onclick="toggleDark()" title="Mode sombre / clair">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17">
+          <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Pages de l'application (chargées dynamiquement depuis pages/) -->
+
+<div id="pages-container"></div>
+
+<!-- ============================================================
+     MODAL : FICHE PRODUIT
+     Affichée au clic sur "Voir" une œuvre.
+     Contenu injecté par openProductModal() en JS.
+============================================================ -->
+<div class="modal-bg" id="productModal" onclick="closeProductModal(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <!-- Partie gauche : visuel SVG de l'œuvre -->
+    <div class="modal-img" id="modalImg">
+      <button class="modal-close" onclick="closeProductModalDirect()">✕</button>
+      <div id="modalSvgWrap" class="modal-frame-preview"></div>
+    </div>
+    <!-- Partie droite : infos, options, prix, boutons -->
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     MODAL : AUTHENTIFICATION
+     Onglets Connexion / Inscription
+     Bascule entre les formulaires via switchAuthTab() en JS
+============================================================ -->
+<div class="modal-bg" id="authModal" onclick="closeAuthModal(event)">
+  <div class="auth-modal" onclick="event.stopPropagation()">
+
+    <div class="auth-header">
+      <div class="logo" style="font-size:1.2rem">ART<span>FLOW</span></div>
+      <div class="auth-tabs" style="margin-top:1.2rem">
+        <div class="auth-tab active" id="tabLogin"  onclick="switchAuthTab('login')">Connexion</div>
+        <div class="auth-tab"        id="tabSignup" onclick="switchAuthTab('signup')">Créer un compte</div>
+      </div>
+    </div>
+
+    <div class="auth-body">
+
+      <!-- ===== FORMULAIRE CONNEXION ===== -->
+      <div id="loginForm">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="loginEmail" placeholder="votre@email.com">
+        </div>
+        <div class="form-group">
+          <label>Mot de passe</label>
+          <input type="password" id="loginPassword" placeholder="••••••••">
+        </div>
+        <div style="text-align:right;margin-bottom:1.2rem">
+          <span style="font-size:.78rem;color:var(--gold);cursor:pointer">Mot de passe oublié ?</span>
+        </div>
+        <button class="btn btn-black btn-full" onclick="doLogin()">Se connecter</button>
+        <!-- Message d'erreur (rempli par JS) -->
+        <div id="loginError" style="font-size:.78rem;color:var(--error);text-align:center;margin-top:.6rem"></div>
+
+        <div class="auth-sep" style="margin:1.3rem 0">ou</div>
+        <button class="btn btn-outline btn-full" style="margin-bottom:.5rem" onclick="doSocialLogin('Google')">🌐 Continuer avec Google</button>
+        <button class="btn btn-outline btn-full" onclick="doSocialLogin('Apple')">🍎 Continuer avec Apple</button>
+
+        <!-- Comptes de démo pour tests -->
+        <div style="margin-top:1.2rem;padding:1rem;background:var(--cream);font-size:.75rem;color:var(--mid);line-height:1.8">
+          <strong style="color:var(--black)">Comptes de démo :</strong><br>
+          👤 client@demo.com / demo1234<br>
+          🎨 artiste@demo.com / demo1234
+        </div>
+
+        <div class="auth-footer" style="margin-top:1rem">
+          Pas encore de compte ? <span onclick="switchAuthTab('signup')">Créer un compte</span>
+        </div>
+      </div>
+
+      <!-- ===== FORMULAIRE INSCRIPTION ===== -->
+      <div id="signupForm" style="display:none">
+
+        <!-- Choix du type de compte -->
+        <div class="auth-type-toggle">
+          <button class="type-btn active" id="typeClient" onclick="switchType('client')">👤 Client</button>
+          <button class="type-btn"        id="typeArtist" onclick="switchType('artist')">🎨 Artiste</button>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group"><label>Prénom</label><input type="text"     id="signupFirst"    placeholder="Prénom"></div>
+          <div class="form-group"><label>Nom</label>   <input type="text"     id="signupLast"     placeholder="Nom"></div>
+        </div>
+        <div class="form-group"><label>Email</label>         <input type="email"    id="signupEmail"    placeholder="votre@email.com"></div>
+        <div class="form-group"><label>Mot de passe</label>  <input type="password" id="signupPassword" placeholder="8 caractères minimum"></div>
+
+        <!-- Champs supplémentaires pour les artistes (masqués par défaut) -->
+        <div id="artistExtra" style="display:none">
+          <div class="form-group"><label>Nom d'artiste</label><input type="text" id="signupArtistName" placeholder="Votre nom d'artiste"></div>
+          <div class="form-group"><label>Pays / Ville</label> <input type="text" id="signupOrigin"     placeholder="Paris, France"></div>
+          <div class="form-group">
+            <label>Style principal</label>
+            <select id="signupStyle" style="width:100%;padding:.75rem .9rem;border:1px solid rgba(0,0,0,.15);background:transparent;font-family:var(--sans);font-size:.88rem;outline:none">
+              <option>Géométrique</option>
+              <option>Fluide</option>
+              <option>Minimaliste</option>
+              <option>Expressionniste</option>
+              <option>Autre</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn btn-black btn-full" onclick="doSignup()" style="margin-top:.5rem">Créer mon compte</button>
+        <!-- Message d'erreur (rempli par JS) -->
+        <div id="signupError" style="font-size:.78rem;color:var(--error);text-align:center;margin-top:.6rem"></div>
+
+        <div class="auth-footer" style="margin-top:1rem">
+          Déjà un compte ? <span onclick="switchAuthTab('login')">Se connecter</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     MODAL : PAIEMENT (CHECKOUT)
+     3 étapes : Livraison → Paiement → Confirmation
+     Contenu de chaque étape injecté par renderCkStep() en JS
+============================================================ -->
+<div class="modal-bg" id="checkoutModal" onclick="closeCheckoutModal(event)">
+  <div class="checkout-modal" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeCheckoutDirect()">✕</button>
+
+    <!-- Indicateurs d'étapes -->
+    <div class="checkout-steps">
+      <div class="ck-step active" id="ckStep1">1 · Livraison</div>
+      <div class="ck-step"        id="ckStep2">2 · Paiement</div>
+      <div class="ck-step"        id="ckStep3">3 · Confirmation</div>
+    </div>
+
+    <!-- Contenu de l'étape courante (injecté par JS) -->
+    <div class="ck-content" id="ckContent"></div>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     PANNEAU PANIER (tiroir latéral droit)
+     S'ouvre avec toggleCart() / openCartPanel() en JS
+============================================================ -->
+
+<!-- Overlay semi-transparent derrière le panier -->
+<div class="overlay-bg" id="overlayBg" onclick="toggleCart()"></div>
+
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-head">
+    <div class="cart-head-title">Mon panier</div>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+
+  <!-- Liste des articles (injectée par updateCart() en JS) -->
+  <div class="cart-items-list" id="cartItemsList"></div>
+
+  <div class="cart-foot">
+    <div class="cart-subtotal"><span>Sous-total</span>             <span id="cartSubtotal">0€</span></div>
+    <div class="cart-subtotal"><span>Livraison</span>              <span>Calculée à la commande</span></div>
+    <div class="cart-total-row"><span>Total estimé</span>          <span id="cartTotalAmt">0€</span></div>
+    <button class="btn btn-black btn-full"    onclick="openCheckout()">Procéder au paiement →</button>
+    <button class="btn btn-outline btn-full"  style="margin-top:.5rem" onclick="goPage('gallery'); toggleCart()">Continuer mes achats</button>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     TOAST — Notifications temporaires (bas de page)
+     Affiché via showToast(message) en JS
+============================================================ -->
+<div class="toast" id="toast"></div>
+
+
+<!-- ============================================================
+     WIDGET CHATBOT IA — Aria, l'assistante ArtFlow
+============================================================ -->
+<div class="chat-bubble-btn" id="chatBubble" onclick="toggleChat()" title="Parler à Aria">
+  <svg class="chat-bubble-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+  </svg>
+  <div class="chat-notif hidden" id="chatNotif">1</div>
+</div>
+
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-panel-head">
+    <div class="chat-agent-info">
+      <div class="chat-agent-avatar">A</div>
+      <div>
+        <div class="chat-agent-name">Aria</div>
+        <div class="chat-agent-status"><span class="chat-online-dot"></span>Assistante ArtFlow · En ligne</div>
+      </div>
+    </div>
+    <button class="chat-close-btn" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-messages" id="chatMessages"></div>
+  <div class="chat-input-area">
+    <input type="text" class="chat-input" id="chatInput" placeholder="Posez votre question…" onkeydown="if(event.key==='Enter')sendChatMessage()">
+    <button class="chat-send-btn" onclick="sendChatMessage()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17">
+        <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+      </svg>
+    </button>
+  </div>
+  <div class="chat-powered-by">Propulsé par <strong>Claude AI</strong> · ArtFlow</div>
+</div>
+
+
+<!-- ============================================================
+     MODAL : ONBOARDING — Quiz de préférences (1 seule fois)
+============================================================ -->
+<div class="modal-bg" id="onboardingModal">
+  <div class="onboarding-modal" onclick="event.stopPropagation()">
+
+    <!-- En-tête fixe -->
+    <div class="ob-header">
+      <div class="ob-logo">ART<span>FLOW</span></div>
+      <div class="ob-welcome-line" id="obWelcomeLine">Bienvenue !</div>
+    </div>
+
+    <!-- Barre de progression -->
+    <div class="ob-progress-wrap">
+      <div class="ob-progress-track">
+        <div class="ob-progress-fill" id="obProgressFill"></div>
+      </div>
+      <div class="ob-step-counter" id="obStepCounter">1 / 4</div>
+    </div>
+
+    <!-- Contenu de l'étape (injecté par JS) -->
+    <div class="ob-body" id="obBody"></div>
+
+    <!-- Navigation -->
+    <div class="ob-footer">
+      <button class="ob-skip-btn" id="obSkipBtn" onclick="skipOnboarding()">Passer cette étape</button>
+      <button class="btn btn-black ob-next-btn" id="obNextBtn" onclick="nextOnboardingStep()">
+        Suivant <span class="ob-arrow">→</span>
+      </button>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ============================================================
+     SCRIPT JAVASCRIPT
+     Chargé en dernier pour que le DOM soit prêt.
+============================================================ -->
+<script src="script.js"></script>
+
+<!-- Injection des SVG des artistes vedettes (après chargement du script) -->
+</body>
+</html>

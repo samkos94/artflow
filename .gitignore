@@ -1,0 +1,6 @@
+node_modules/
+.env
+.DS_Store
+data/
+artflow.zip
+"Digital Art Painting I"
